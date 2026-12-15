@@ -75,14 +75,14 @@ A Chrome extension is several separate programs:
 | Background worker | `public/background.js` | Makes the toolbar icon open the side panel. Nothing else. |
 | Manifest | `public/manifest.json` | Permissions, side panel path, icons and content script. |
 
-The side panel injects the content script into the active tab and talks to it directly with `chrome.tabs.sendMessage`. Message types are defined in `src/types.ts`. Each tab's code lives in its own folder under `src/features/`.
+The side panel injects the content script into the active tab and talks to it directly with `chrome.tabs.sendMessage`. Message types are defined in `src/messages.ts`. Each tab's code lives in its own folder under `src/features/`.
 
 Built with Vite, React 19, TypeScript, Tailwind CSS 4 and axe-core 4.
 
 ### Project docs
 
-- [`CONTEXT.md`](CONTEXT.md) — how Orbit works and the promises it makes. Start here before changing code.
-- [`DECISIONS.md`](DECISIONS.md) — dated design decisions and open TODOs.
+- [`CONTEXT.md`](.claude/CONTEXT.md) — how Orbit works and the promises it makes. Start here before changing code.
+- [`DECISIONS.md`](docs/DECISIONS.md) — dated design decisions and open TODOs.
 
 ## Contributing
 
