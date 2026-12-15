@@ -8,11 +8,11 @@ A light, easy-to-use accessibility checker for Chrome.
 
 ## Why we're rebuilding
 
-Orbit v1 (React, TypeScript, Tailwind CSS, and axe-core) works, but we built it quickly
-with heavy AI help, and we couldn't explain every line of it. v2 is a rewrite we fully
-understand and own:
+Orbit v1 works, but we built it quickly with heavy AI help, and we couldn't explain
+every line of it. v2 keeps the same stack and is a rewrite we fully understand and own:
 
-- Written by hand in vanilla JavaScript
+- Written by hand in React and TypeScript, built with Vite
+- A content script in plain TypeScript (no React) that works directly with the page
 - Still uses [axe-core](https://github.com/dequelabs/axe-core) for detection; the scanning
   flow, results, highlighting, and UI are our own code
 - Tested from the start
