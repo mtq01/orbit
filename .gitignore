@@ -25,3 +25,6 @@ dist-ssr
 
 # agents
 .claude/
+
+# release zip is built locally, not committed
+dist.zip
