@@ -4,7 +4,8 @@ import { useState } from "react";
 // Types
 // We created a custom Type called tab. it only accepts these strings. anything else will throw an error
 import type { Tab } from "./types";
-import { CLEAR_ALL_MESSAGE } from "./types";
+import { CLEAR_ALL_MESSAGE } from "./messages";
+import { getActiveTab, sendToPage } from "./lib/page";
 // Components
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -29,15 +30,12 @@ const App = () => {
     setActiveTab(newTab);
 
     // ask chrome which browser tab is currently active
-    const [activeBrowserTab] = await chrome.tabs.query({
-      active: true,
-      lastFocusedWindow: true,
-    });
+    const activeBrowserTab = await getActiveTab();
 
     if (!activeBrowserTab?.id) return;
 
     // clear highlighted stops when switching tabs
-    chrome.tabs.sendMessage(activeBrowserTab.id, CLEAR_ALL_MESSAGE);
+    sendToPage(activeBrowserTab.id, CLEAR_ALL_MESSAGE);
   };
 
   return (

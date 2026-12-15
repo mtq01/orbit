@@ -1,5 +1,6 @@
 import type { AxeResult } from "../../types";
-import type { HighlightEl } from "../../types";
+import type { HighlightEl } from "../../messages";
+import { getActiveTab, sendToPage } from "../../lib/page";
 import { useEffect, useState } from "react";
 import { html as beautify } from "js-beautify";
 
@@ -55,13 +56,11 @@ const ResultCard = ({ result, isOpen, onToggle }: ResultCardProps) => {
     const selector = result.nodes[currentNode].target[0];
     if (typeof selector !== "string") return;
 
-    chrome.tabs
-      .query({ lastFocusedWindow: true, active: true })
-      .then(([tab]) => {
-        if (!tab?.id) return;
-        const message: HighlightEl = { type: "HighlightEl", selector };
-        chrome.tabs.sendMessage(tab.id, message);
-      });
+    getActiveTab().then((tab) => {
+      if (!tab?.id) return;
+      const message: HighlightEl = { type: "HighlightEl", selector };
+      sendToPage(tab.id, message);
+    });
   }, [currentNode, isOpen]);
 
   return (

@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# agents
+.claude/
+
+# release zip is built locally, not committed
+dist.zip
