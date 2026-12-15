@@ -5,8 +5,8 @@
 > For v2, we're rewriting the extension ourselves in vanilla JavaScript. It still
 > uses [axe-core](https://github.com/dequelabs/axe-core) for detection, but the
 > scanning flow, results, highlighting, and UI are all our own code, now with tests.
-> Follow along on the [`v2-rewrite`](https://github.com/<owner>/orbit/tree/v2-rewrite) branch.
-> v1 is preserved at the [`v1.0`](https://github.com/<owner>/orbit/releases/tag/v1.0) tag.
+> Follow along on the [`v2-rewrite`](https://github.com/mtq01/orbit/tree/v2-rewrite) branch.
+> v1 is preserved at the [`v1.0`](https://github.com/mtq01/orbit/tree/v1.0) tag.
 
 A light, easy-to-use accessibility checker that lives in Chrome's side panel.
 
@@ -31,14 +31,18 @@ See the full [privacy policy](index.md).
 
 ## Installation
 
-Orbit is not yet published on the Chrome Web Store, so you build it and load it unpacked.
+### From the Chrome Web Store
 
-### Prerequisites
+Install Orbit from the [Chrome Web Store](ADD-STORE-LINK-HERE).
+
+### Build from source
+
+#### Prerequisites
 
 - [Node.js](https://nodejs.org/) 20.19 or later, with npm
 - Google Chrome 116 or later (for the Side Panel API)
 
-### Build and load
+#### Build and load
 
 ```bash
 git clone https://github.com/mtq01/orbit.git
@@ -94,9 +98,14 @@ Built with Vite, React 19, TypeScript, Tailwind CSS 4 and axe-core 4.
 
 ## Contributing
 
-1. Branch from `staging` (for example `feature/my-change` or `fix/my-bug`).
+v1 is no longer in active development. New work happens on the
+[`v2-rewrite`](https://github.com/mtq01/orbit/tree/v2-rewrite) branch. See its README for how to contribute.
+
+Only critical fixes go into v1:
+
+1. Branch from `main` (for example `fix/my-bug`), using lowercase branch names.
 2. Make your change, then run `npm run build` and `npm run lint`.
-3. Open a pull request into `staging`.
+3. Open a pull request into `main`. A teammate reviews it before merging.
 
 Orbit is an accessibility tool, so its own UI must be accessible too: keyboard operable, with visible focus, proper roles and labels, and readable contrast. Please check new UI against that bar.
 
@@ -107,4 +116,4 @@ Orbit is an accessibility tool, so its own UI must be accessible too: keyboard o
 
 ## Contact
 
-Questions or feedback: [orbit](orbit.graduate805@aleeas.com)
+Questions or feedback: [orbit](mailto:orbit.humid514@aleeas.com)
