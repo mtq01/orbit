@@ -5,32 +5,21 @@ import {
   highContrastMessage,
 } from "../../messages";
 import type { HighlightResponse } from "../../messages";
+import { getActiveTab, preparePage, sendToPage } from "../../lib/page";
 
 const Tools = () => {
   const [isHighContrastOn, setIsHighContrastOn] = useState(false);
   const [showOrderResults, setShowOrderResults] = useState(false);
   const [stopCount, setStopCount] = useState(0);
 
-  const getActiveTab = async () => {
-    const [tab] = await chrome.tabs.query({
-      lastFocusedWindow: true,
-      active: true,
-    });
-    return tab;
-  };
-
   const handleSeeOrder = async () => {
     const tab = await getActiveTab();
     if (!tab?.id) return;
-    await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      files: ["content.js"],
-    });
-    chrome.tabs.connect(tab.id, { name: "orbit-panel" });
-    const response = (await chrome.tabs.sendMessage(
+    await preparePage(tab.id);
+    const response = await sendToPage<HighlightResponse>(
       tab.id,
       HIGHLIGHT_MESSAGE,
-    )) as HighlightResponse;
+    );
 
     if (response?.success) {
       setStopCount(response.count ?? 0);
@@ -41,7 +30,7 @@ const Tools = () => {
   const handleClear = async () => {
     const tab = await getActiveTab();
     if (!tab?.id) return;
-    await chrome.tabs.sendMessage(tab.id, CLEAR_HIGHLIGHT_MESSAGE);
+    await sendToPage(tab.id, CLEAR_HIGHLIGHT_MESSAGE);
     setShowOrderResults(false);
     setStopCount(0);
   };
@@ -49,12 +38,8 @@ const Tools = () => {
   const handleHighContrast = async (on: boolean) => {
     const tab = await getActiveTab();
     if (!tab?.id) return;
-    await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      files: ["content.js"],
-    });
-    chrome.tabs.connect(tab.id, { name: "orbit-panel" });
-    await chrome.tabs.sendMessage(tab.id, highContrastMessage(on));
+    await preparePage(tab.id);
+    await sendToPage(tab.id, highContrastMessage(on));
   };
 
   if (showOrderResults) {
