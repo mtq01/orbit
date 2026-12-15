@@ -1,5 +1,13 @@
 # Orbit
 
+> [!NOTE]
+> **Orbit v2 is being rebuilt by hand.** v1 was built quickly with heavy AI help.
+> For v2, we're rewriting the extension ourselves in vanilla JavaScript. It still
+> uses [axe-core](https://github.com/dequelabs/axe-core) for detection, but the
+> scanning flow, results, highlighting, and UI are all our own code, now with tests.
+> Follow along on the [`v2-rewrite`](https://github.com/<owner>/orbit/tree/v2-rewrite) branch.
+> v1 is preserved at the [`v1.0`](https://github.com/<owner>/orbit/releases/tag/v1.0) tag.
+
 A light, easy-to-use accessibility checker that lives in Chrome's side panel.
 
 Orbit helps people who build websites find and understand accessibility problems on the page they're looking at. It runs [axe-core](https://github.com/dequelabs/axe-core) on the current tab, shows each issue with the element that causes it, and adds a few hands-on tools for checking keyboard order and color contrast. Everything runs on your device.
