@@ -2,9 +2,10 @@
 
 > [!NOTE]
 > **Orbit v2 is being rebuilt by hand.** v1 was built quickly with heavy AI help.
-> For v2, we're rewriting the extension ourselves in vanilla JavaScript. It still
-> uses [axe-core](https://github.com/dequelabs/axe-core) for detection, but the
-> scanning flow, results, highlighting, and UI are all our own code, now with tests.
+> For v2, we're rewriting the extension ourselves in React and TypeScript, so we
+> understand and own every line. It still uses [axe-core](https://github.com/dequelabs/axe-core)
+> for detection, but the scanning flow, results, highlighting, and UI are all our own code,
+> now with tests.
 > Follow along on the [`v2-rewrite`](https://github.com/mtq01/orbit/tree/v2-rewrite) branch.
 > v1 is preserved at the [`v1.0`](https://github.com/mtq01/orbit/tree/v1.0) tag.
 
